@@ -1,0 +1,484 @@
+WEBVTT
+
+00:00.209 --> 00:06.040
+Hello, welcome back to another video. Today
+we're going to be looking at the BMO2 2015
+
+00:06.050 --> 00:13.079
+problem 3. So this is problem 3 of 4 problems.
+So it is a fairly challenging geometry problem.
+
+00:13.089 --> 00:17.849
+Using an elegant method which we'll explain
+later. If you would like to try it yourself,
+
+00:17.859 --> 00:21.953
+pause the video now, use a
+diagram as a hint. Use that.
+
+00:22.344 --> 00:27.774
+Okay, so now let's begin right we have
+two circles touching internally at A
+
+00:27.784 --> 00:32.985
+touching means tangent So we can just
+imagine kind of like this tangent at A here.
+
+00:33.427 --> 00:36.028
+You can imagine this tangent at A
+
+00:36.578 --> 00:41.847
+tangent at A okay a variable chord PQ of the
+outer circle. So it's like drawing a small
+
+00:41.857 --> 00:46.187
+circle drawing a larger circle getting a
+tangent, like getting like a cut right here
+
+00:46.367 --> 00:51.317
+That's a tangent, we're gonna call that T.
+Draw P Q here, where they intersect the bigger
+
+00:51.327 --> 00:55.217
+circle. And then what we're gonna do
+is we're gonna call that as an A.
+
+00:55.227 --> 01:01.137
+And then APQ, we're gonna get the incentre
+of APQ. And then for all types of such APQ,
+
+01:01.147 --> 01:06.017
+we're gonna find the loci of the locus of the
+I here, incentre. And we're gonna show that
+
+01:06.027 --> 01:12.737
+that's another circle. Which also is tangent
+at A. So, because I've heard the word tangent
+
+01:12.747 --> 01:17.370
+at A so many times, that's ringing
+a bell. Just look at the diagram,
+
+01:17.380 --> 01:21.930
+right? I used tkz-euclide for this diagram.
+Usually, usually, you don't get to you have
+
+01:21.940 --> 01:26.090
+to draw it out manually, but I kind of see
+this idea of like a like a enlargement,
+
+01:26.100 --> 01:33.442
+like a homothety. So, let's begin. So, We're
+gonna let PQ touch the inner circle at T
+
+01:33.452 --> 01:38.221
+and then let AT meet this
+outer circle again at M right
+
+01:38.951 --> 01:44.961
+So let's consider a homothety right but
+first of all let K which is bigger than 1
+
+01:45.031 --> 01:50.381
+be the ratio of the larger circle to
+the smaller circle in other words
+
+01:50.391 --> 01:57.207
+well what is the larger Like the larger
+circle, like circle of APQ to the circle of
+
+01:57.591 --> 02:01.181
+whatever this circle is, you know,
+like small circle to large circle.
+
+02:01.191 --> 02:02.561
+Okay, so
+
+02:03.991 --> 02:06.081
+therefore consider a homothety
+
+02:09.051 --> 02:14.751
+we consider a homothety H small h
+Which sends this small circle from
+
+02:14.761 --> 02:18.190
+the small circle to the large circle.
+Therefore, corresponding points T
+
+02:18.200 --> 02:22.110
+is going to get mapped straight onto
+M. But notice the properties of T,
+
+02:22.120 --> 02:27.652
+right? T is a tangent, right? First of all,
+we know that AM is going to be equal to k·AT,
+
+02:27.662 --> 02:31.395
+right? We just define what AT is, clearly,
+because it's this idea of homothety.
+
+02:31.577 --> 02:36.776
+Because T is a tangent, to this smaller circle,
+we know that M is going to be tangent to
+
+02:36.786 --> 02:41.782
+the larger circle. Therefore, because
+this is the idea of a homothety,
+
+02:41.792 --> 02:45.942
+right? These tangents are going to
+be parallel, like I label here.
+
+02:45.952 --> 02:48.902
+These tangents are going to be
+parallel. Now what do we know right
+
+02:48.912 --> 02:54.022
+here? Now because this is tangent to the outer
+circle and this is tangent to the inner circle,
+
+02:54.032 --> 03:00.632
+they're parallel. and this is a tangent, it's
+easy to see that if I want to draw M P and
+
+03:00.642 --> 03:06.357
+M Q you can tell that these two would be
+equal. Is that straightforward enough to see?
+
+03:06.367 --> 03:08.323
+Because M is the midpoint
+
+03:09.354 --> 03:16.055
+of arc PQ. Of the minor arc PQ, but
+yeah, M is the midpoint of arc PQ.
+
+03:16.065 --> 03:22.615
+This gives us MP is equal to MQ, all from the
+homothety, right? But we need to expand on that,
+
+03:22.625 --> 03:26.854
+right? What does that mean? This reminds
+us of the incentre-excentre lemma,
+
+03:26.864 --> 03:30.054
+which I've mentioned in previous videos.
+Go check them out if you want to.
+
+03:30.064 --> 03:37.619
+MP equals MQ. That kind of reminds
+me that perhaps AM is gonna bisect
+
+03:38.033 --> 03:42.995
+angle PAQ. Yep, that's straightforward.
+
+03:43.533 --> 03:44.071
+well
+
+03:44.523 --> 03:47.313
+That's straightforward because
+we know that I is the incentre.
+
+03:47.323 --> 03:52.513
+But the fact that we did AM is different
+from AI right? It's an extension of that.
+
+03:52.523 --> 03:57.713
+And from this entire configuration containing M we can
+try to expand on the fact that AM bisects angle PAQ.
+
+03:57.723 --> 04:02.303
+So this is some simple angle chasing, right?
+
+04:02.313 --> 04:08.483
+So angle MPI. Let's consider what angle MPI
+is. Let me use a different color pen here.
+
+04:11.152 --> 04:16.567
+Angle MPI is going to equal to angle MPT
+
+04:17.113 --> 04:21.033
+MPQ, let's do that plus angle QPI
+
+04:21.491 --> 04:30.011
+angle MPQ will angle MPQ is gonna equal to
+angle MAQ because they both share common arc
+
+04:30.021 --> 04:30.715
+MQ
+
+04:31.497 --> 04:33.986
+and angle QPI
+
+04:34.896 --> 04:40.587
+Angle QPI, let's just leave QPI for
+the moment, right? That's equal to MAQ
+
+04:40.656 --> 04:41.956
+plus QPI.
+
+04:42.361 --> 04:42.871
+And
+
+04:43.588 --> 04:49.988
+now MAQ is equal to MAP. Right,
+or you can say that's PAI
+
+04:51.322 --> 04:52.087
+and now
+
+04:52.610 --> 04:57.959
+well, okay, so we clearly forgot
+that I is the incentre, so IPA here
+
+04:58.320 --> 05:04.432
+because it bisects, so that's gonna equal
+angle MIP outer angle MIP is gonna be equal to
+
+05:04.442 --> 05:11.665
+this plus this, yeah, so MIP.
+Therefore MI is gonna equal to MP
+
+05:12.174 --> 05:16.103
+That equals MQ that reminds me
+of the incentre-excentre lemma
+
+05:17.196 --> 05:21.766
+Also, what we remember from the
+incentre-excentre lemma is a bit of this idea of
+
+05:21.836 --> 05:26.546
+consider since I'm going to use a
+different color here because we know
+
+05:26.556 --> 05:36.413
+that MPT here is equal to MPQ, this big angle,
+is going to equal MAQ, is going to equal PAM.
+
+05:36.423 --> 05:41.394
+This entire thing is equal triangle.
+
+05:41.663 --> 05:46.675
+Triangle MAP is similar to triangle MPT
+
+05:48.202 --> 05:53.712
+Yep, so this small triangle and this large
+triangle. That's pretty easy to see why it is
+
+05:53.722 --> 05:57.712
+right because we have one angle equal to we
+have this blue angle to that blue angle we have
+
+05:57.722 --> 06:03.310
+a common angle right here pretty straightforward.
+So from that we get this kind of like
+
+06:03.672 --> 06:07.262
+formula which we're trying to get formulas
+remember we're trying to get into
+
+06:07.272 --> 06:12.761
+algebraic expression Ultimately, that's how we can
+prove it. The incentre follows a locus, a circle.
+
+06:12.771 --> 06:15.226
+So MI squared,
+
+06:15.805 --> 06:20.655
+well that's equal to MP squared,
+also equal to MQ squared,
+
+06:20.665 --> 06:22.456
+that's equal to MT times MA
+
+06:25.712 --> 06:29.728
+because of similar triangles. And
+that's an AA similarity, by the way.
+
+06:30.270 --> 06:38.063
+So and what's MT well MT is like
+kind of like it's AM minus AT
+
+06:38.073 --> 06:38.592
+right
+
+06:39.173 --> 06:44.262
+it's like k minus 1 remember
+K is bigger than 1 AT
+
+06:44.726 --> 06:45.729
+and MA
+
+06:46.217 --> 06:48.250
+well MA is just k·AT
+
+06:48.922 --> 06:52.922
+so we get k, k minus 1, AT squared.
+
+06:53.509 --> 07:02.729
+Nice. So now interesting. Interesting.
+'Cause ultimately we're trying to show
+
+07:02.739 --> 07:07.632
+something to do with AI. What can
+we talk about for AI? Let's see
+
+07:07.642 --> 07:15.052
+what is AI over AT? 'Cause that is a corresponding
+kinda like that's we're trying to find
+
+07:15.062 --> 07:20.172
+something which we know about, which is AT
+which is fixed. And AI which we don't know.
+
+07:20.182 --> 07:23.292
+And we're trying to show there's a relationship
+between them. That probably doesn't depend
+
+07:23.302 --> 07:29.304
+on what PQ is. So what is AI
+over AT? Now AI is AM minus MI
+
+07:29.978 --> 07:33.891
+AT. What is AT? Oh, AT
+
+07:34.288 --> 07:38.208
+is just AT. We see this at AT squared.
+Hopefully you can cancel out.
+
+07:38.418 --> 07:47.268
+AM minus MI. So well AM minus MI. We already
+know what MI is. It's a square root of that
+
+07:47.278 --> 07:48.345
+times AT.
+
+07:48.594 --> 07:54.734
+AM is k·AT. So divide by AT is going to cancel
+that out nicely. Because with the square
+
+07:54.744 --> 07:59.294
+root here, this AT also becomes an AT,
+and we have a square root over here.
+
+07:59.304 --> 08:02.400
+So we're going to get k minus root k, k minus
+
+08:02.973 --> 08:10.713
+1 nicely. So, therefore, that we
+get that this thing is important
+
+08:11.023 --> 08:12.187
+because it
+
+08:12.748 --> 08:13.643
+doesn't
+
+08:14.256 --> 08:15.269
+depend
+
+08:16.037 --> 08:21.967
+on PQ. It does not depend on PQ at all.
+What does that mean? That means that.
+
+08:22.057 --> 08:26.287
+Given this homothety, given if you give me this
+smaller circle and you give me how big this
+
+08:26.297 --> 08:32.517
+larger circle is, and you give me a point A,
+AI would be fixed because this does not depend
+
+08:32.527 --> 08:40.081
+on PQ, it's fixed. Okay, so the homothety is
+centred at A, and this ratio which maps T
+
+08:40.510 --> 08:46.220
+and this specific ratio is gonna map T straight
+on to I that's what we that's why we did
+
+08:46.230 --> 08:50.061
+AI to AT and this ratio is kind of fixed
+
+08:50.558 --> 08:56.179
+It's also a homothety to do with
+A centred at A bringing T to I
+
+08:57.416 --> 09:02.526
+If it's also a homothety bringing T to I that
+tells us a lot that tells us a lot actually
+
+09:02.536 --> 09:07.986
+that tells us that once again whatever we
+get this new this new circle must also be
+
+09:08.236 --> 09:13.986
+Tangent at A because we can do a homothety
+at A. That's why we did AT over AI, AT
+
+09:16.616 --> 09:23.326
+Conversely, if we consider any point T which
+is not A, this ratio is going to map T onto
+
+09:23.336 --> 09:28.076
+I as we map the inner circle to a
+circle omega here which touches
+
+09:28.086 --> 09:32.956
+The circles given at A. As a more
+strict argument, that shows that I
+
+09:32.966 --> 09:38.691
+must lie on omega. Also, conversely,
+consider every other point T not equal to A.
+
+09:38.701 --> 09:42.611
+Therefore, the tangent at T is going
+to cut the outer circle at points PQ.
+
+09:42.621 --> 09:47.033
+So we suggested here in the diagram.
+Therefore, every point of omega
+
+09:47.171 --> 09:53.054
+except A. It's gonna is the incentre of such a
+triangle. So we're gonna achieve every single
+
+09:53.064 --> 09:59.024
+point every single point on this dotted
+circle is going to be the incentre of APQ,
+
+09:59.034 --> 10:04.544
+of a certain APQ except this A obviously
+that would be a point not a triangle.
+
+10:04.554 --> 10:08.728
+Therefore, the locus is exactly this
+
+10:09.914 --> 10:13.959
+Omega here, which is tangent
+to A passing through I
+
+10:14.482 --> 10:18.936
+but notice that this is gonna exclude this A
+
+10:19.514 --> 10:21.305
+is gonna be excluded
+
+10:21.934 --> 10:27.111
+because we just as a strict argument we
+can't have a dot represent a triangle
+
+10:27.501 --> 10:32.681
+So this key of this problem is using this
+idea of homothety to approach problems like
+
+10:32.691 --> 10:36.761
+this to to see elegantly that all
+three circles are somewhat linked by
+
+10:36.771 --> 10:41.281
+this tangent at A, and really using
+that fact using this idea of homothety.
+
+10:41.291 --> 10:42.611
+Thank you for watching.

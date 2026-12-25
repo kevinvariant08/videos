@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kevin Hu: video solutions to olympiad problems.">
+<title>Kevin Hu Maths Videos</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --ink: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #e2e2e2;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #121212; --ink: #ececec; --muted: #9a9a9a; --rule: #2c2c2c; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #121212; --ink: #ececec; --muted: #9a9a9a; --rule: #2c2c2c; color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 1rem; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 52rem; margin: 0 auto; padding-block: 3rem 4rem; }
+h1 { font-family: var(--serif); font-weight: 400; font-size: 2.6rem; margin: 0; }
+.lead { color: var(--muted); margin: 0.3rem 0 0; }
+nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; margin-top: 1rem; font-size: 0.95rem; }
+nav a { color: var(--muted); }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; margin: 3rem 0 0.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--ink); }
+.videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.5rem; margin-top: 1.25rem; }
+.video { display: grid; gap: 0.5rem; min-width: 0; align-content: start; scroll-margin-top: 1rem; }
+.video h3 { font-family: var(--serif); font-weight: 400; font-size: 1.15rem; margin: 0; }
+.video p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.video a { color: inherit; }
+.frame { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: #000; border: 1px solid var(--rule); }
+.frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+footer { margin-top: 3rem; color: var(--muted); font-size: 0.8rem; }
+footer p { margin: 0.25rem 0; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 640px) { .videos { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 2.1rem; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Kevin Hu</h1>
+    <p class="lead">Olympiad problems, solved on video</p>
+    <nav aria-label="Sections"><a href="#geometry">Geometry</a><a href="#combinatorics">Combinatorics and number theory</a><a href="#algebra">Algebra</a><a href="#live">Full papers and speedruns</a></nav>
+  </header>
+
+  <section id="geometry" aria-labelledby="geometry-h">
+    <h2 id="geometry-h">Geometry</h2>
+    <div class="videos">
+      <div class="video" id="bmo2-2015-3">
+        <div class="frame"><video controls preload="none" playsinline poster="video/bmo2-2015-3.jpg" src="video/bmo2-2015-3.mp4"><track kind="captions" srclang="en" label="English" src="video/bmo2-2015-3.vtt"></video></div>
+        <h3>BMO2 2015, Problem 3</h3>
+        <p>Homothety, similar triangles · 11 min · <a href="pdf/bmo2-2015-3.pdf">Written solution</a></p>
+      </div>
+      <div class="video" id="imo-2015-4">
+        <div class="frame"><video controls preload="none" playsinline poster="video/imo-2015-4.jpg" src="video/imo-2015-4.mp4"></video></div>
+        <h3>IMO 2015, Problem 4</h3>
+        <p>Angle chasing, cyclic quadrilaterals · 9 min</p>
+      </div>
+      <div class="video" id="chinese-geometry">
+        <div class="frame"><video controls preload="none" playsinline poster="video/chinese-geometry.jpg" src="video/chinese-geometry.mp4"></video></div>
+        <h3>A Chinese olympiad problem</h3>
+        <p>Incircle, arc midpoint, similar triangles · 8 min</p>
+      </div>
+      <div class="video" id="incentre-excentre">
+        <div class="frame"><video controls preload="none" playsinline poster="video/incentre-excentre.jpg" src="video/incentre-excentre.mp4"></video></div>
+        <h3>The incentre-excentre lemma</h3>
+        <p>Also called the trillium theorem · 5 min</p>
+      </div>
+      <div class="video" id="aime-2016-i-6">
+        <div class="frame"><video controls preload="none" playsinline poster="video/aime-2016-i-6.jpg" src="video/aime-2016-i-6.mp4"></video></div>
+        <h3>AIME I 2016, Problem 6</h3>
+        <p>Using the incentre-excentre lemma · 2 min</p>
+      </div>
+      <div class="video" id="euler-line">
+        <div class="frame"><video controls preload="none" playsinline poster="video/euler-line.jpg" src="video/euler-line.mp4"></video></div>
+        <h3>The Euler line</h3>
+        <p>Proofs by similar triangles and homothety · 6 min</p>
+      </div>
+      <div class="video" id="amc12b-2025-25">
+        <div class="frame"><video controls preload="none" playsinline poster="video/amc12b-2025-25.jpg" src="video/amc12b-2025-25.mp4"></video></div>
+        <h3>AMC 12B 2025, Problem 25</h3>
+        <p>Rotation · 4 min</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="combinatorics" aria-labelledby="combinatorics-h">
+    <h2 id="combinatorics-h">Combinatorics and number theory</h2>
+    <div class="videos">
+      <div class="video" id="aime-2023-i-11">
+        <div class="frame"><video controls preload="none" playsinline poster="video/aime-2023-i-11.jpg" src="video/aime-2023-i-11.mp4"></video></div>
+        <h3>AIME I 2023, Problem 11</h3>
+        <p>Casework, recursion · 12 min</p>
+      </div>
+      <div class="video" id="aime-2026-i-7">
+        <div class="frame"><video controls preload="none" playsinline poster="video/aime-2026-i-7.jpg" src="video/aime-2026-i-7.mp4"></video></div>
+        <h3>AIME I 2026, Problem 7</h3>
+        <p>Permutations, cycles · 6 min</p>
+      </div>
+      <div class="video" id="aime-2026-i-8">
+        <div class="frame"><video controls preload="none" playsinline poster="video/aime-2026-i-8.jpg" src="video/aime-2026-i-8.mp4"></video></div>
+        <h3>AIME I 2026, Problem 8</h3>
+        <p>Divisors, modular arithmetic · 5 min</p>
+      </div>
+      <div class="video" id="non-increasing-digits">
+        <div class="frame"><video controls preload="none" playsinline poster="video/non-increasing-digits.jpg" src="video/non-increasing-digits.mp4"></video></div>
+        <h3>Numbers with non-increasing digits</h3>
+        <p>Stars and bars · 5 min</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="algebra" aria-labelledby="algebra-h">
+    <h2 id="algebra-h">Algebra</h2>
+    <div class="videos">
+      <div class="video" id="rearrangement">
+        <div class="frame"><video controls preload="none" playsinline poster="video/rearrangement.jpg" src="video/rearrangement.mp4"></video></div>
+        <h3>The rearrangement inequality</h3>
+        <p>Rearrangement, Chebyshev, Muirhead · 22 min</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="live" aria-labelledby="live-h">
+    <h2 id="live-h">Full papers and speedruns</h2>
+    <div class="videos">
+      <div class="video" id="imc-2026">
+        <div class="frame"><video controls preload="none" playsinline poster="video/imc-2026.jpg" src="video/imc-2026.mp4"></video></div>
+        <h3>IMC 2026, full paper</h3>
+        <p>All 25 questions · 31 min</p>
+      </div>
+      <div class="video" id="aime-2026-ii-1-3">
+        <div class="frame"><video controls preload="none" playsinline poster="video/aime-2026-ii-1-3.jpg" src="video/aime-2026-ii-1-3.mp4"></video></div>
+        <h3>AIME II 2026, Problems 1 to 3</h3>
+        <p>Speedrun · 5 min</p>
+      </div>
+      <div class="video" id="aime-2026-ii-4-5">
+        <div class="frame"><video controls preload="none" playsinline poster="video/aime-2026-ii-4-5.jpg" src="video/aime-2026-ii-4-5.mp4"></video></div>
+        <h3>AIME II 2026, Problems 4 and 5</h3>
+        <p>Speedrun · 5 min</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© Kevin Hu</p>
+  </footer>
+</div>
+
+<script>
+document.addEventListener('play', e => document.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); }), true);
+</script>
+</body>
+</html>
