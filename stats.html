@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Video statistics</title>
+<style>
+:root { --bg: #fff; --ink: #1a1a1a; --muted: #6b6b6b; --rule: #e2e2e2; --bar: #1a1a1a; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --bg: #121212; --ink: #ececec; --muted: #9a9a9a; --rule: #2c2c2c; --bar: #ececec; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.5 var(--sans); padding: 0 16px; }
+main { max-width: 52rem; margin: 0 auto; padding: 3rem 0 4rem; }
+h1, h2 { font-family: var(--serif); font-weight: 400; margin: 0; } h1 { font-size: 2.2rem; }
+h2 { font-size: 1.5rem; margin: 2.75rem 0 0.75rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--ink); }
+p { margin: 0.3rem 0; } .muted { color: var(--muted); font-size: 0.9rem; } a { color: inherit; }
+dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.25rem; margin: 2rem 0 0; }
+dt { color: var(--muted); font-size: 0.9rem; } dd { margin: 0; font-family: var(--serif); font-size: 2rem; line-height: 1.2; } dd small { display: block; font: 0.8rem var(--sans); color: var(--muted); }
+.chart { display: flex; align-items: flex-end; gap: 2px; height: 110px; border-bottom: 1px solid var(--muted); margin-top: 0.5rem; }
+.chart i { flex: 1; background: var(--bar); min-height: 0; } .ends { display: flex; justify-content: space-between; }
+.scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 0.45rem 0 0.45rem 1rem; border-bottom: 1px solid var(--rule); white-space: nowrap; } th { font-weight: 400; color: var(--muted); font-size: 0.85rem; } th:first-child, td:first-child { text-align: left; padding-left: 0; white-space: normal; min-width: 11rem; }
+.c { border-bottom: 1px solid var(--rule); padding: 0.75rem 0; overflow-wrap: anywhere; } .c p { white-space: pre-wrap; }
+button { font: inherit; font-size: 0.9rem; color: var(--ink); background: none; border: 1px solid var(--muted); padding: 0.3rem 0.8rem; margin: 0.4rem 0.5rem 0 0; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Video statistics</h1>
+  <p class="muted" id="msg" role="status">Loading</p>
+  <div id="out"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+<script>
+(function () {
+  var msg = document.getElementById('msg'), out = document.getElementById('out');
+  if (!window.supabase) { msg.textContent = 'The sign-in library did not load. Check your connection and refresh the page.'; return; }
+  var db = supabase.createClient('https://xwehgfrvinqvujhmpoiu.supabase.co', 'sb_publishable_9ZBLBN17ke1uv34O4WxTmQ_Z01GoNsH');
+  function el(t, x, c) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function time(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  function day(d) { return new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); }
+  function table(head, rows) { var w = el('div', null, 'scroll'), t = el('table'), h = el('tr'); head.forEach(function (x) { h.append(el('th', x)); }); t.append(h); rows.forEach(function (r) { var tr = el('tr'); r.forEach(function (x) { tr.append(el('td', x)); }); t.append(tr); }); w.append(t); return w; }
+  function chart(days, key, label) {
+    var top = Math.max.apply(null, days.map(function (d) { return d[key]; })), box = el('div', null, 'chart'), total = days.reduce(function (a, d) { return a + d[key]; }, 0);
+    box.setAttribute('role', 'img'); box.setAttribute('aria-label', label + ' per day, ' + total + ' in 30 days');
+    days.forEach(function (d) { var b = el('i'); b.style.height = (top ? 100 * d[key] / top : 0) + '%'; b.title = day(d.day) + ': ' + d[key]; box.append(b); });
+    var ends = el('div', null, 'ends muted'); ends.append(el('span', day(days[0].day)), el('span', 'Busiest day: ' + top), el('span', 'Today'));
+    var w = el('div'); w.style.marginTop = '1rem'; w.append(el('div', label + ' per day'), box, ends); return w;
+  }
+  async function load() {
+    var s = (await db.auth.getSession()).data.session;
+    if (!s) { out.textContent = ''; msg.textContent = 'This page is private. '; var a = el('a', 'Sign in to your Kevinvariant account'); a.href = '/auth.html#signin'; a.target = '_blank'; a.rel = 'noopener'; msg.append(a, ' in the new tab, then come back here.'); return; }
+    var r = await db.rpc('vid_stats');
+    if (r.error) { out.textContent = ''; msg.textContent = r.error.code === '42501' ? 'You are signed in as ' + s.user.email + ', which is not the admin account.' : 'The numbers did not load. Refresh the page to try again.'; return; }
+    try { localStorage.setItem('vid_me', '1'); } catch (e) {}
+    var d = r.data; msg.textContent = 'Only you can see this page. Your own visits in this browser are not counted.'; out.textContent = '';
+    var dl = el('dl'); [['Visitors', d.visitors, d.visitors7 + ' in the last 7 days'], ['Views', d.views, d.views7 + ' in the last 7 days'], ['Hours watched', (d.secs / 3600).toFixed(1), ''], ['Likes', d.likes, '']].forEach(function (x) { var g = el('div'), v = el('dd', x[1]); if (x[2]) v.append(el('small', x[2])); g.append(el('dt', x[0]), v); dl.append(g); });
+    out.append(dl);
+    var wait = d.comments.filter(function (c) { return !c.approved; }).length;
+    out.append(el('h2', 'Comments' + (wait ? ' (' + wait + ' waiting)' : '')));
+    if (!d.comments.length) out.append(el('p', 'No comments yet.', 'muted'));
+    d.comments.forEach(function (c) {
+      var b = el('div', null, 'c'); b.append(el('strong', c.name), el('span', ' on ' + c.video + ', ' + day(c.at) + (c.approved ? ', live' : ', waiting'), 'muted'), el('p', c.body));
+      [[c.approved ? 'Hide' : 'Approve', c.approved ? 'hide' : 'approve'], ['Delete', 'delete']].forEach(function (x) {
+        var k = el('button', x[0]); k.type = 'button'; k.addEventListener('click', async function () { if (x[1] === 'delete' && k.textContent === 'Delete') { k.textContent = 'Delete for good?'; return; } k.disabled = true; var q = await db.rpc('vid_moderate', { p_id: c.id, p_action: x[1] }); if (q.error) { k.disabled = false; msg.textContent = 'That did not save. Try again.'; } else load(); }); b.append(k);
+      }); out.append(b);
+    });
+    out.append(el('h2', 'Videos'), table(['Video', 'Views', 'Viewers', 'Average watched', 'Length', 'Likes', 'Comments'], d.videos.map(function (v) { return [v.title, v.views, v.viewers, v.views ? time(v.avg) : '', time(v.secs), v.likes, v.comments]; })));
+    out.append(el('h2', 'Last 30 days'), chart(d.days, 'visits', 'Visits'), chart(d.days, 'views', 'Views'));
+    out.append(el('h2', 'Where visitors come from'), d.refs.length ? table(['Source', 'Visits'], d.refs.map(function (x) { return [x.ref, x.visits]; })) : el('p', 'No visits yet.', 'muted'));
+    out.append(el('p', 'A view is ten seconds or more of a video, counted once per person per day. A visit is counted once per person per day. Days follow Dubai time.', 'muted'));
+  }
+  load(); addEventListener('focus', function () { if (!out.childNodes.length) load(); });
+})();
+</script>
+</body>
+</html>

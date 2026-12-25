@@ -41,6 +41,18 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; margin: 3re
 .play::before { content: ""; position: absolute; right: 3%; bottom: 5%; width: 2rem; height: 2rem; border-radius: 50%; background: #e00000; border: 2px solid #fff; box-sizing: border-box; transition: transform 0.15s; }
 .play::after { content: ""; position: absolute; right: calc(3% + 0.62rem); bottom: calc(5% + 0.58rem); border-style: solid; border-width: 0.42rem 0 0.42rem 0.68rem; border-color: transparent transparent transparent #fff; }
 .play:hover::before { transform: scale(1.12); }
+.bar { display: flex; gap: 1.1rem; }
+.bar button, .talk button { font: inherit; font-size: 0.9rem; color: var(--ink); background: none; border: 0; padding: 0.35rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; }
+.bar[hidden], .talk[hidden] { display: none; }
+.bar button[aria-pressed="true"] { font-weight: 600; }
+.talk { border-top: 1px solid var(--rule); padding-top: 0.75rem; }
+.talk .one { margin-bottom: 0.9rem; font-size: 0.9rem; overflow-wrap: anywhere; }
+.talk .one span { color: var(--muted); font-size: 0.8rem; margin-left: 0.5rem; }
+.talk .one p { color: var(--ink); white-space: pre-wrap; }
+.talk form { display: grid; gap: 0.6rem; justify-items: start; }
+.talk label { display: grid; gap: 0.2rem; width: 100%; font-size: 0.85rem; color: var(--muted); }
+.talk input, .talk textarea { font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg); border: 1px solid var(--muted); border-radius: 0; padding: 0.4rem 0.5rem; width: 100%; resize: vertical; }
+.talk .note { font-size: 0.8rem; }
 footer { margin-top: 3rem; color: var(--muted); font-size: 0.8rem; }
 footer p { margin: 0.25rem 0; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -156,6 +168,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 
   <footer>
     <p>© Kevin Hu</p>
+    <p>This page counts visits and views with a random number kept in your browser. It does not use your name, email or location.</p>
   </footer>
 </div>
 
@@ -174,5 +187,6 @@ document.querySelectorAll('.frame video').forEach(function (v) {
   v.parentNode.appendChild(b);
 });
 </script>
+<script src="stats.js?v=1"></script>
 </body>
 </html>
