@@ -8,7 +8,7 @@
     id = '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, function (c) { return (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16); });
     set('vid_id', id);
   }
-  /* Kevin's own browser is skipped once he has opened his stats page; so are local previews. */
+  /* Kevin's own browsers are skipped, and so are local previews. */
   var count = get('vid_me') !== '1' && location.hostname === 'kevinvariant.com' && !navigator.webdriver;
   function rpc(name, body, keep) {
     return fetch(URL_ + name, { method: 'POST', keepalive: !!keep, headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -16,11 +16,27 @@
   }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 
-  if (count) {
+  function visit() {
     var ref = '';
     try { ref = new URLSearchParams(location.search).get('from') || (document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''); } catch (e) {}
     rpc('vid_visit', { p_visitor: id, p_ref: ref }).catch(function () {});
   }
+  /* Someone signed in to Kevinvariant might be Kevin, so ask before counting anything. */
+  if (count && get('sb-xwehgfrvinqvujhmpoiu-auth-token')) {
+    count = false;
+    var lib = document.createElement('script');
+    lib.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js';
+    lib.onload = function () {
+      var db = window.supabase.createClient('https://xwehgfrvinqvujhmpoiu.supabase.co', KEY);
+      db.auth.getSession().then(function (r) {
+        if (!r.data.session) return false;
+        return db.rpc('vid_mine', { p_visitor: id }).then(function (q) { if (q.error) throw q.error; return q.data; });
+      }).then(function (mine) { if (mine) set('vid_me', '1'); else { count = true; visit(); send_all(); } }).catch(function () {});
+    };
+    document.head.append(lib);
+  } else if (count) visit();
+  var senders = [];
+  function send_all() { senders.forEach(function (f) { f(); }); }
 
   var cards = {};
   document.querySelectorAll('.video').forEach(function (card) {
@@ -29,6 +45,7 @@
     /* Watching time: only seconds that really play. A view is counted from ten seconds. */
     var secs = 0, sent = 0;
     function send(keep) { if (count && secs >= 10 && secs > sent) { sent = secs; rpc('vid_watch', { p_visitor: id, p_slug: slug, p_secs: secs }, keep).catch(function () {}); } }
+    senders.push(send);
     setInterval(function () { if (!video.paused && !video.ended && video.readyState > 2) { secs++; if (secs === 10 || secs - sent >= 30) send(); } }, 1000);
     video.addEventListener('pause', function () { send(true); });
     document.addEventListener('visibilitychange', function () { if (document.hidden) send(true); });

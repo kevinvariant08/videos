@@ -50,8 +50,9 @@ button { font: inherit; font-size: 0.9rem; color: var(--ink); background: none; 
     if (!s) { out.textContent = ''; msg.textContent = 'This page is private. '; var a = el('a', 'Sign in to your Kevinvariant account'); a.href = '/auth.html#signin'; a.target = '_blank'; a.rel = 'noopener'; msg.append(a, ' in the new tab, then come back here.'); return; }
     var r = await db.rpc('vid_stats');
     if (r.error) { out.textContent = ''; msg.textContent = r.error.code === '42501' ? 'You are signed in as ' + s.user.email + ', which is not the admin account.' : 'The numbers did not load. Refresh the page to try again.'; return; }
-    try { localStorage.setItem('vid_me', '1'); } catch (e) {}
-    var d = r.data; msg.textContent = 'Only you can see this page. Your own visits in this browser are not counted.'; out.textContent = '';
+    try { localStorage.setItem('vid_me', '1'); var me = localStorage.getItem('vid_id'); if (me) { var q = await db.rpc('vid_mine', { p_visitor: me }); if (!q.error) r = await db.rpc('vid_stats'); } } catch (e) {}
+    if (r.error) { msg.textContent = 'The numbers did not load. Refresh the page to try again.'; return; }
+    var d = r.data; msg.textContent = 'Only you can see this page. Your own visits and views are not counted.'; out.textContent = '';
     var dl = el('dl'); [['Visitors', d.visitors, d.visitors7 + ' in the last 7 days'], ['Views', d.views, d.views7 + ' in the last 7 days'], ['Hours watched', (d.secs / 3600).toFixed(1), ''], ['Likes', d.likes, '']].forEach(function (x) { var g = el('div'), v = el('dd', x[1]); if (x[2]) v.append(el('small', x[2])); g.append(el('dt', x[0]), v); dl.append(g); });
     out.append(dl);
     var wait = d.comments.filter(function (c) { return !c.approved; }).length;
